@@ -1,0 +1,500 @@
+{
+  "ryw": {
+    "ok": true,
+    "result": {
+      "message": "So sánh đọc trực tiếp và đọc qua proxy.",
+      "with_guarantee": {
+        "enforced": true,
+        "monotonic_reads": true,
+        "read_your_writes": true,
+        "replica": "S2",
+        "value": "Alice",
+        "vector": [
+          1,
+          0,
+          0
+        ]
+      },
+      "without_guarantee": {
+        "enforced": false,
+        "monotonic_reads": true,
+        "read_your_writes": false,
+        "replica": "S2",
+        "value": null,
+        "vector": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "S1",
+          "at": 1798653962.244691,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S2",
+          "at": 1798653962.4351938,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S3",
+          "at": 1798653962.6241925,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S1",
+          "at": 1798653962.672426,
+          "detail": {},
+          "kind": "APPLY",
+          "message": "Áp dụng W1; V=[1, 0, 0]"
+        },
+        {
+          "actor": "S1",
+          "at": 1798653962.6724734,
+          "detail": {},
+          "kind": "WRITE",
+          "message": "W1: name=Alice"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653962.6739035,
+          "detail": {},
+          "kind": "READ",
+          "message": "S2 trả None; MR=True, RYW=False"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653962.6754487,
+          "detail": {},
+          "kind": "PROXY_STALL",
+          "message": "S2 V=[0, 0, 0] thiếu yêu cầu [1, 0, 0]; lấy write set"
+        },
+        {
+          "actor": "S2",
+          "at": 1798653962.6804836,
+          "detail": {},
+          "kind": "APPLY",
+          "message": "Áp dụng W1; V=[1, 0, 0]"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653962.6807983,
+          "detail": {},
+          "kind": "PROXY_READY",
+          "message": "S2 đã bao phủ [1, 0, 0]: V=[1, 0, 0]"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653962.6830444,
+          "detail": {},
+          "kind": "READ",
+          "message": "S2 trả Alice; MR=True, RYW=True"
+        }
+      ],
+      "links": [
+        {
+          "label": "write set",
+          "source": "S1",
+          "target": "S2"
+        },
+        {
+          "label": "write set",
+          "source": "S3",
+          "target": "S2"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [
+              {
+                "counter": 1,
+                "dependencies": [
+                  0,
+                  0,
+                  0
+                ],
+                "key": "name",
+                "origin": 0,
+                "seq": 1,
+                "value": "Alice"
+              }
+            ],
+            "records": {
+              "name": {
+                "seq": 1,
+                "value": "Alice"
+              }
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "id": "S1",
+          "label": "S1",
+          "online": true
+        },
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [
+              {
+                "counter": 1,
+                "dependencies": [
+                  0,
+                  0,
+                  0
+                ],
+                "key": "name",
+                "origin": 0,
+                "seq": 1,
+                "value": "Alice"
+              }
+            ],
+            "records": {
+              "name": {
+                "seq": 1,
+                "value": "Alice"
+              }
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "id": "S2",
+          "label": "S2",
+          "online": true
+        },
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [],
+            "records": {},
+            "vector": [
+              0,
+              0,
+              0
+            ]
+          },
+          "id": "S3",
+          "label": "S3",
+          "online": true
+        }
+      ],
+      "result": {
+        "message": "So sánh đọc trực tiếp và đọc qua proxy.",
+        "with_guarantee": {
+          "enforced": true,
+          "monotonic_reads": true,
+          "read_your_writes": true,
+          "replica": "S2",
+          "value": "Alice",
+          "vector": [
+            1,
+            0,
+            0
+          ]
+        },
+        "without_guarantee": {
+          "enforced": false,
+          "monotonic_reads": true,
+          "read_your_writes": false,
+          "replica": "S2",
+          "value": null,
+          "vector": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "session": {
+        "V_read": [
+          1,
+          0,
+          0
+        ],
+        "V_write": [
+          1,
+          0,
+          0
+        ],
+        "auto_replication": false
+      }
+    }
+  },
+  "mr": {
+    "ok": true,
+    "result": {
+      "message": "So sánh đọc trực tiếp và đọc qua proxy.",
+      "with_guarantee": {
+        "enforced": true,
+        "monotonic_reads": true,
+        "read_your_writes": true,
+        "replica": "S3",
+        "value": "Alice",
+        "vector": [
+          1,
+          0,
+          0
+        ]
+      },
+      "without_guarantee": {
+        "enforced": false,
+        "monotonic_reads": false,
+        "read_your_writes": true,
+        "replica": "S3",
+        "value": null,
+        "vector": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "S1",
+          "at": 1798653963.0577137,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S2",
+          "at": 1798653963.2027874,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S3",
+          "at": 1798653963.3384495,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "S1",
+          "at": 1798653963.3540835,
+          "detail": {},
+          "kind": "APPLY",
+          "message": "Áp dụng W1; V=[1, 0, 0]"
+        },
+        {
+          "actor": "S1",
+          "at": 1798653963.354121,
+          "detail": {},
+          "kind": "WRITE",
+          "message": "W1: name=Alice"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.3545198,
+          "detail": {},
+          "kind": "OTHER_CLIENT_WRITE",
+          "message": "Phiên khác ghi Alice lên S1; V_write của phiên đọc vẫn bằng 0."
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.3560374,
+          "detail": {},
+          "kind": "READ",
+          "message": "S1 trả Alice; MR=True, RYW=True"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.3568144,
+          "detail": {},
+          "kind": "READ",
+          "message": "S3 trả None; MR=False, RYW=True"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.3577785,
+          "detail": {},
+          "kind": "PROXY_STALL",
+          "message": "S3 V=[0, 0, 0] thiếu yêu cầu [1, 0, 0]; lấy write set"
+        },
+        {
+          "actor": "S3",
+          "at": 1798653963.3619196,
+          "detail": {},
+          "kind": "APPLY",
+          "message": "Áp dụng W1; V=[1, 0, 0]"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.3622034,
+          "detail": {},
+          "kind": "PROXY_READY",
+          "message": "S3 đã bao phủ [1, 0, 0]: V=[1, 0, 0]"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653963.363102,
+          "detail": {},
+          "kind": "READ",
+          "message": "S3 trả Alice; MR=True, RYW=True"
+        }
+      ],
+      "links": [
+        {
+          "label": "write set",
+          "source": "S1",
+          "target": "S3"
+        },
+        {
+          "label": "write set",
+          "source": "S2",
+          "target": "S3"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [
+              {
+                "counter": 1,
+                "dependencies": [
+                  0,
+                  0,
+                  0
+                ],
+                "key": "name",
+                "origin": 0,
+                "seq": 1,
+                "value": "Alice"
+              }
+            ],
+            "records": {
+              "name": {
+                "seq": 1,
+                "value": "Alice"
+              }
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "id": "S1",
+          "label": "S1",
+          "online": true
+        },
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [],
+            "records": {},
+            "vector": [
+              0,
+              0,
+              0
+            ]
+          },
+          "id": "S2",
+          "label": "S2",
+          "online": true
+        },
+        {
+          "detail": {
+            "auto_replication": false,
+            "delay_ms": 1000,
+            "operations": [
+              {
+                "counter": 1,
+                "dependencies": [
+                  0,
+                  0,
+                  0
+                ],
+                "key": "name",
+                "origin": 0,
+                "seq": 1,
+                "value": "Alice"
+              }
+            ],
+            "records": {
+              "name": {
+                "seq": 1,
+                "value": "Alice"
+              }
+            },
+            "vector": [
+              1,
+              0,
+              0
+            ]
+          },
+          "id": "S3",
+          "label": "S3",
+          "online": true
+        }
+      ],
+      "result": {
+        "message": "So sánh đọc trực tiếp và đọc qua proxy.",
+        "with_guarantee": {
+          "enforced": true,
+          "monotonic_reads": true,
+          "read_your_writes": true,
+          "replica": "S3",
+          "value": "Alice",
+          "vector": [
+            1,
+            0,
+            0
+          ]
+        },
+        "without_guarantee": {
+          "enforced": false,
+          "monotonic_reads": false,
+          "read_your_writes": true,
+          "replica": "S3",
+          "value": null,
+          "vector": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "session": {
+        "V_read": [
+          1,
+          0,
+          0
+        ],
+        "V_write": [
+          0,
+          0,
+          0
+        ],
+        "auto_replication": false
+      }
+    }
+  }
+}
